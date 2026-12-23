@@ -35,6 +35,7 @@ graph TD
 - 2 Ubuntu EC2 web servers in 2 Availability Zones
 - Nginx installed automatically with a user data script (scripts/user-data.sh)
 - Security group allowing HTTP on port 80
+- Auto-assign public IP enabled on both public subnets
 
 ## Screenshots
 
@@ -60,6 +61,9 @@ graph TD
    Fix: use the public IPv4 address.
 3. **Nginx page not loading earlier:** the HTTP port 80 rule was missing.
    Fix: added an inbound HTTP rule in the security group.
+   4. **Server had no public IP:** auto-assign public IP was off, so the
+   server could not reach the internet or be opened from the browser.
+   Fix: enabled auto-assign public IPv4 on both public subnets and relaunched.
    
 
 ## Next steps
