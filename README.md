@@ -37,21 +37,6 @@ graph TD
 - Security group allowing HTTP on port 80
 - Auto-assign public IP enabled on both public subnets
 
-## Screenshots
-
-### VPC resource map
-![VPC resource map](screenshots/06-vpc-resource-map.png)
-
-### Web server 1 and web server 2 (different hostnames)
-![Web 1](screenshots/01-web-1-page.png)
-![Web 2](screenshots/02-web-2-page.png)
-
-### Security group (HTTP port 80)
-![Security group](screenshots/03-security-group-http.png)
-
-### Public route table
-![Route table](screenshots/05-public-route-table.png)
-
 ## Problems I faced and how I fixed them
 1. **Site can't be reached:** the server was in a private subnet with no
    internet access. The system log showed "Network is unreachable".
