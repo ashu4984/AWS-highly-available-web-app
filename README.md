@@ -73,7 +73,7 @@ graph TD
 ### 2. EC2 Web Server Deployment
 
 - Launched two Ubuntu EC2 instances across separate Availability Zones.
-- Installed and configured Nginx using EC2 user data.
+- Used EC2 user data for initial setup and manually installed Nginx on Ubuntu during troubleshooting.
 - Configured HTTP access through security groups.
 - Deployed separate web pages to identify each server.
 - Verified web server accessibility using public IPv4 addresses.
@@ -89,7 +89,16 @@ User data script: [scripts/user-data.sh](scripts/user-data.sh)
 - Tested load balancing using the ALB DNS endpoint.
 - Verified responses from both web servers.
 
-### 4. Monitoring and Notifications
+### 4. High Availability and Failover Testing
+
+- Investigated and resolved an HTTP 502 Bad Gateway error.
+- Installed and enabled Nginx on both Ubuntu EC2 instances.
+- Verified traffic distribution across both web servers.
+- Stopped Web Server 01 to simulate server failure.
+- Confirmed application availability through Web Server 02.
+
+
+### 5. Monitoring and Notifications
 
 The following tasks are planned:
 
@@ -155,6 +164,34 @@ Verified the healthy status of registered EC2 web servers.
 
 ![Target Group Health](screenshots/09-target-group-healthy.png)
 
+
+### 10. Nginx Troubleshooting — Web Server 01
+
+Identified missing Nginx installation on the first EC2 instance.
+
+![Nginx Error 01](screenshots/alb/01-nginx-error-01.png)
+
+### 11. Nginx Troubleshooting — Web Server 02
+
+Identified the same installation issue on the second EC2 instance.
+
+![Nginx Error 02](screenshots/alb/02-nginx-error-02.png)
+
+### 12. Target Health Verification After Resolution
+
+Verified both targets were healthy after installing Nginx.
+
+![Healthy Targets](screenshots/alb/03-healthy-targets.png)
+
+### 13. Load Balancing Output
+
+Verified traffic distribution using distinct webpages.
+
+| Web Server 01 | Web Server 02 |
+|---|---|
+| ![Server 01](screenshots/alb/04-web-server-01.png) | ![Server 02](screenshots/alb/05-web-server-02.png) |
+
+
 ## Troubleshooting and Resolution
 
 | Issue | Root Cause | Resolution |
@@ -163,6 +200,8 @@ Verified the healthy status of registered EC2 web servers.
 | Website not accessible from browser | Private IPv4 address used instead of public IPv4 | Used the public IPv4 address |
 | Nginx page not loading | Missing inbound HTTP rule | Allowed HTTP traffic on port 80 |
 | EC2 instance had no public IP | Auto-assign public IPv4 was disabled | Enabled auto-assign public IPv4 and relaunched the instance |
+| HTTP 502 Bad Gateway | Nginx missing on Ubuntu instances | Installed and enabled Nginx using apt |
+| Identical webpage responses | Both servers had similar HTML content | Configured distinct webpages for traffic verification |
 
 ## Project Progress
 
@@ -177,6 +216,9 @@ Verified the healthy status of registered EC2 web servers.
 - [x] Target group configuration
 - [x] Target health verification
 - [x] Load balancing verification
+- [x] HTTP 502 error troubleshooting
+- [x] Nginx service verification
+- [x] High availability and failover testing
 - [ ] CloudWatch monitoring and alarms
 - [ ] SNS email notifications
 - [ ] Alarm notification testing
@@ -194,6 +236,10 @@ Verified the healthy status of registered EC2 web servers.
 - Infrastructure and network connectivity troubleshooting.
 - AWS resource management and cost awareness.
 - Git and GitHub project documentation.
+- HTTP 502 Bad Gateway troubleshooting.
+- Ubuntu package management and Nginx service administration.
+- Load balancer health checks and failure detection.
+- High availability and controlled failover testing.
 
 ## Repository Structure
 
@@ -210,7 +256,12 @@ AWS-highly-available-web-app/
 |   |-- 07-load-balancer-refresh-1.png
 |   |-- 08-load-balancer-refresh-2.png
 |   |-- 09-target-group-healthy.png
-|
+|   |-- alb/
+|       |-- 01-nginx-error-01.png
+|       |-- 02-nginx-error-02.png
+|       |-- 03-healthy-targets.png
+|       |-- 04-web-server-01.png
+|       |-- 05-web-server-02.png
 |-- scripts/
 |   |-- user-data.sh
 |
